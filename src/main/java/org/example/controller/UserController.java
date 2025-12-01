@@ -20,9 +20,11 @@ public class UserController {
 
     @RequestMapping(value="/all",method = RequestMethod.GET)
     public String inquiryAll(String type) {
-//        List<User> allUsers = userService.inquiryAll();
+
         String allUsers = "";
         if (type.equalsIgnoreCase("a")) {
+            List<User> allUsersList = userService.inquiryAll();
+            System.out.println(allUsersList.size());
             allUsers = "all users of type a!";
         } else {
             allUsers = "wrong inquiry type =" + type;
